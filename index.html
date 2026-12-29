@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mevsimler Çağı</title>
+<meta name="description" content="Dört mevsimde geçen strateji oyunu. / A strategy game set across four seasons.">
+<meta property="og:title" content="Mevsimler Çağı / Age of Seasons">
+<meta property="og:description" content="Dokun, oyun açılsın ve odaya gir. / Tap to open the game and join the room.">
+<meta property="og:image" content="https://osmtrntstn.github.io/mevsimler-cagi/tanitim.jpg">
+<link rel="icon" href="simge.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1a242d; color: #f3f1ea; font: 18px/1.5 system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  #numara { font-size: 44px; font-weight: 700; letter-spacing: 4px; margin: 8px 0 24px; }
+  a.dugme { display: block; padding: 18px; border-radius: 12px; background: #ffbf40; color: #1a1408; font-weight: 700; font-size: 20px; text-decoration: none; }
+  p { color: #b9c3cc; }
+  img { width: 112px; border-radius: 24px; }
+  footer a { color: #ffbf40; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="simge.png" alt="">
+  <h1>Mevsimler Çağı</h1>
+  <div id="oda"><div id="etiket">Oda numarası</div><div id="numara"></div><a class="dugme" id="ac" href="#">Oyunu aç ve katıl</a></div>
+  <p id="not">Oyun açılmazsa numarayı oyunda <b>Odaya katıl</b> ekranına yaz.</p>
+  <footer><a id="gizlilik" href="gizlilik.html">Gizlilik</a></footer>
+</main>
+<script>
+  // Telefonun dili Türkçe değilse sayfa İngilizce görünür.
+  const tr = (navigator.language || 'tr').toLowerCase().startsWith('tr');
+  if (!tr) {
+    document.documentElement.lang = 'en';
+    document.title = 'Age of Seasons';
+    document.querySelector('h1').textContent = 'Age of Seasons';
+    document.getElementById('etiket').textContent = 'Room number';
+    document.getElementById('gizlilik').textContent = 'Privacy';
+    document.getElementById('gizlilik').href = 'gizlilik.html#en';
+    document.getElementById('ac').textContent = 'Open the game and join';
+    document.getElementById('not').innerHTML = 'If the game does not open, type the number on the <b>Join room</b> screen in the game.';
+  }
+  // Adresin sonundaki altı rakam oda numarasıdır; sunucuya gönderilmez, hiçbir şey saklanmaz.
+  const n = (location.hash.match(/^#(\d{6})$/) || [])[1];
+  if (n) {
+    const adres = 'stratejioyunu://oda/' + n;
+    document.getElementById('numara').textContent = n.slice(0, 3) + ' ' + n.slice(3);
+    document.getElementById('ac').href = adres;
+    location.href = adres;
+  } else {
+    document.getElementById('oda').hidden = true;
+    document.getElementById('not').textContent = tr
+      ? 'Dört mevsimde geçen strateji oyunu. Bir odaya katılmak için arkadaşının gönderdiği davet bağlantısına dokun.'
+      : 'A strategy game set across four seasons. To join a room, tap the invite link your friend sent you.';
+  }
+</script>
+</body>
+</html>
